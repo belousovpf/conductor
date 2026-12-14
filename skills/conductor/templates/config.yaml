@@ -1,0 +1,22 @@
+# Conductor project config. Swap an adapter here to change which framework part runs a stage.
+# How each adapter id is run: skills/conductor/references/adapters.md
+default_mode: feature        # quick | feature | product
+tracker: none                # none | jira
+
+adapters:
+  discover:  conductor-native            # + last30days, product-management:competitive-brief, :synthesize-research
+  brainstorm: superpowers:brainstorming
+  shape:     grill-with-docs             # or grill-me (no docs worth keeping)
+  spec:      to-spec                     # or product-management:write-spec / prd for a PM-style PRD
+  ui:        ui-proposals                # refine: frontend-design:frontend-design; review: design:design-critique, design:accessibility-review
+  plan:
+    feature: superpowers:writing-plans
+    product: gsd:new-project + gsd:plan-phase
+  backlog:   to-tickets                  # + jira-issue when tracker: jira
+  build:
+    quick:   gsd:quick                   # or superpowers:test-driven-development / systematic-debugging
+    feature: superpowers:subagent-driven-development
+    product: gsd:execute-phase
+  verify:    [superpowers:requesting-code-review, code-review, gsd:verify-work, superpowers:verification-before-completion]
+  ship:      superpowers:finishing-a-development-branch   # + Conductor release notes and go / no-go
+  learn:     conductor-native            # + product-management:metrics-review, :synthesize-research
