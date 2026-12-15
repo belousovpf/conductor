@@ -1,8 +1,8 @@
 ---
 name: conductor
-description: Run a project through the Conductor lifecycle (discover → learn), handing each stage to the best part of GSD, Superpowers or Pocock's skills. Subcommands - status, approve, resume, mode, or a stage name.
+description: Run a project through the Conductor lifecycle (discover → learn), handing each stage to the best part of GSD, Superpowers or Pocock's skills. Subcommands - quick, feature, product (start), status, approve, resume, mode, or a stage name.
 disable-model-invocation: true
-argument-hint: "[status | approve | resume | mode <quick|feature|product> | <stage>]"
+argument-hint: "[quick | feature | product [idea] | status | approve | resume | mode <quick|feature|product> | <stage>]"
 ---
 
 # Conductor
@@ -50,6 +50,14 @@ Read `$ARGUMENTS` and take the matching branch.
 2. **No state yet**: ask the user in one message what they want to build and propose a mode with a one-line reason. On their answer, create `.conductor/` from [`templates/STATE.md`](templates/STATE.md) and [`templates/config.yaml`](templates/config.yaml), set `project`, `goal`, `mode` and the first stage of that mode. `.conductor/` is committed with the project: it is the project's record. Then run that stage (step 4).
 3. **State exists**: report in three lines: mode, current stage and its status, open blockers. If the current stage's handoff is `draft`, re-raise its gate. If it is `approved` or the stage is `pending`, go to step 4 for the next stage.
 4. **Run a stage**: check its preconditions, run its adapter, write the handoff from [`templates/handoff.md`](templates/handoff.md), update `STATE.md` (`stage`, `stage_status: awaiting_approval`, log line), then end on the gate question: what was produced, where, and "Approve <stage> and move to <next stage>?". The stage is done when its handoff file exists with complete front matter and every section the stage requires in `stages.md` is filled.
+
+### `quick` | `feature` | `product` (start shortcuts)
+
+Start a new run in that mode without the mode question.
+
+1. If `.conductor/STATE.md` already exists, report its mode and stage and ask whether the user meant `mode <x>` (upgrade) or a fresh run; stop until they answer.
+2. Otherwise ask only "What do you want to build, and for whom?" (skip it if the rest of `$ARGUMENTS` already says, e.g. `/conductor feature CSV export for Car Check`).
+3. Create `.conductor/` as in step 2 of the no-argument branch with the given mode, and run the mode's first stage (step 4).
 
 ### `status`
 
