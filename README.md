@@ -10,6 +10,7 @@ This repo is the source of truth for Conductor: the vision, the skills, template
 
 - [Vision (v0.1)](docs/VISION.md)
 - [The `/conductor` skill](skills/conductor/SKILL.md)
+- [Discover crew](crews/discover_crew/README.md): a CrewAI web-research crew that drafts `OPPORTUNITY.md` (set `discover: crewai:discover_crew` in a project's `.conductor/config.yaml`)
 
 ## Install
 

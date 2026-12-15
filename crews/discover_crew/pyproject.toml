@@ -1,0 +1,21 @@
+[project]
+name = "discover_crew"
+version = "0.1.0"
+description = "Conductor discover stage: web research crew that drafts OPPORTUNITY.md"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai[tools,anthropic]>=1.15.52,<2.0.0"
+]
+
+[project.scripts]
+kickoff = "discover_crew.main:kickoff"
+run_crew = "discover_crew.main:kickoff"
+plot = "discover_crew.main:plot"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "flow"
+project_id = "7e5bece5-e8cd-4db9-ab62-d89f56e6bfb6"

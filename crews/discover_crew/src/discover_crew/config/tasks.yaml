@@ -1,0 +1,98 @@
+# Tasks of the Conductor discover crew. {placeholders} are filled in main.py.
+
+community_signals:
+  description: >
+    Research public discussion of this problem.
+
+    Problem: {problem}
+    Who we think has it: {audience}
+    Extra context from the product owner: {context}
+
+    Steps:
+    1. Run at least 6 different web searches (vary wording; include "reddit",
+       "hacker news", "review", "alternative to", "how do I" and complaint phrasing).
+    2. Open the most relevant pages and read them before citing them.
+    3. Prefer the last 12 months; older signals are fine if marked with their date.
+    4. Note counter-evidence too: people saying it is not a problem, or already solved.
+
+  expected_output: >
+    Markdown with these sections:
+    ## Signals: a numbered list of 8-15 signals. Each: who (type of person),
+    what they said or did (paraphrase, no invented quotes), strength
+    (strong = pain/money/workaround, medium = complaint, weak = opinion),
+    date, source URL.
+    ## Counter-evidence: bullets with source URLs (may be empty, say so).
+    ## Who has it: the segments that show up most, with signal numbers.
+    ## Gaps in the research: what you could not find.
+
+competitor_scan:
+  description: >
+    Map the current alternatives for this problem.
+
+    Problem: {problem}
+    Who we think has it: {audience}
+    Extra context from the product owner: {context}
+
+    Steps:
+    1. Search for products, services, open-source projects and common manual
+       workarounds (spreadsheets, agencies, scripts) that address the problem.
+    2. Open each candidate's own site for pricing and positioning, and look for
+       user reviews or complaints about it.
+    3. Cover 5-10 alternatives; prefer the ones people actually mention.
+
+  expected_output: >
+    Markdown with these sections:
+    ## Alternatives: a table with columns Name, Type (product / open source /
+    service / workaround), Pricing, Best at, Weak at (from user reports where
+    possible), Source URL.
+    ## Gaps: 3-5 needs no alternative serves well, each with evidence and URL.
+    ## Market signals: funding, launches, shutdowns or trends found (with URLs),
+    or "none found".
+
+synthesis:
+  description: >
+    Write the opportunity brief for this problem from the two research reports
+    below. Use only facts from the reports; keep every source URL you rely on.
+
+    Problem: {problem}
+    Who we think has it: {audience}
+    Extra context from the product owner: {context}
+
+    === Community research ===
+    {community}
+
+    === Competitor research ===
+    {competitors}
+
+    {revision_notes}
+
+  expected_output: >
+    A markdown document (no front matter, no fenced block around it) with exactly
+    these sections:
+    ## Summary: 3-5 lines, ending with the recommendation.
+    ## Problem: what hurts, in the users' own terms.
+    ## Who has it: segments, ranked, with the signals behind each.
+    ## Evidence: the strongest 5-10 signals, each with strength and source URL,
+    then counter-evidence.
+    ## Alternatives today: short table and what they miss.
+    ## Why now: what changed, or "no clear trigger" if none.
+    ## Opportunity size: a rough estimate with its assumptions spelled out.
+    ## Recommendation: go / no-go / needs more discovery, a confidence level
+    (low / medium / high) and the 2-3 reasons that drive it.
+    ## Open questions: what the next stage (brainstorm) or a human must check.
+
+review:
+  description: >
+    Review this opportunity brief for the problem "{problem}".
+
+    === Brief ===
+    {draft}
+
+    Check: every important claim has a source URL from the research; strengths
+    are not overstated; counter-evidence is reflected; the recommendation and its
+    confidence follow from the evidence; the sizing states its assumptions.
+
+  expected_output: >
+    Markdown. First line exactly "VERDICT: APPROVED" or "VERDICT: REVISE".
+    Then "## Issues": a numbered list of concrete fixes (claim, problem, fix),
+    or "none". Use REVISE only for issues that change the reader's conclusion.

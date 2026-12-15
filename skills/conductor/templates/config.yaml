@@ -2,9 +2,11 @@
 # How each adapter id is run: skills/conductor/references/adapters.md
 default_mode: feature        # quick | feature | product
 tracker: none                # none | jira
+crews_home: ~/Projects/conductor/crews   # where CrewAI crews (crewai:<name> adapters) live
 
 adapters:
-  discover:  conductor-native            # + last30days, product-management:competitive-brief, :synthesize-research
+  discover:  conductor-native            # or crewai:discover_crew (web research crew, own API keys)
+                                         # native uses last30days, product-management:competitive-brief, :synthesize-research
   brainstorm: superpowers:brainstorming
   shape:     grill-with-docs             # or grill-me (no docs worth keeping)
   spec:      to-spec                     # or product-management:write-spec / prd for a PM-style PRD

@@ -39,6 +39,16 @@ Before running an adapter, give it:
 - Feed GSD the approved `.conductor/` handoffs as its input (BRIEF, SPEC, UI-PROPOSAL) so `gsd:new-project` / `gsd:discuss-phase` don't re-ask what shaping already settled.
 - `STATE.md` tracks the current GSD milestone and phase under `milestone:` / `phase:`.
 
+### CrewAI crews (`crewai:<name>`)
+
+A crew is a separate Python program in `<crews_home>/<name>/` (`crews_home` from `config.yaml`) that runs on its own API keys and model bill, outside this session. Its README says what it needs and produces.
+
+1. Check `<crews_home>/<name>/.env` exists. If not, stop and ask the user to copy `.env.example` to `.env` and paste their keys themselves. Keys never go through the chat, and you never read or print `.env`.
+2. Write the brief to `.conductor/<stage folder>/crew-brief.json`. For `discover_crew`: `problem`, `audience`, `context` (the user's own notes and links), and `output_path` = the absolute path of the stage's handoff (e.g. `.conductor/00-discover/OPPORTUNITY.md`).
+3. Run `bash <crews_home>/<name>/run.sh <brief path>` in the background (a run takes several minutes) and wait for it to finish.
+4. Success is the handoff file existing with its front matter. `crewai run` can exit 0 after a failure, so check the file and look for "error" in the output, not only the exit code. On failure, show the user the error and offer the Conductor-native adapter instead.
+5. Read the draft and its `research/` folder, check a few cited URLs actually support their claims, fill in `inputs`, and note in `## Open questions` anything the crew's reviewer left unresolved. Then raise the gate as usual.
+
 ### Conductor-native stages (discover, ui refine, ship release notes, learn)
 
 Run the helper skills named in `stages.md`, then write the handoff yourself.
