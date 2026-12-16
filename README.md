@@ -20,7 +20,7 @@ Copy `skills/conductor` into `~/.claude/skills/`:
 Copy-Item -Recurse -Force skills/conductor "$HOME/.claude/skills/conductor"
 ```
 
-Then, in any project, type `/conductor` — or start straight in a mode with `/conductor quick`, `/conductor feature` or `/conductor product` (optionally followed by the idea). Other subcommands: `status`, `approve`, `resume`, `mode <quick|feature|product>`, or a stage name (`/conductor spec`).
+To research a problem before building anything, type `/conductor discover` followed by the problem in your own words (typed or dictated); the discover crew researches it and you decide afterwards whether to go on. Or, in any project, type `/conductor` — or start straight in a mode with `/conductor quick`, `/conductor feature` or `/conductor product` (optionally followed by the idea). Other subcommands: `status`, `approve`, `resume`, `mode <quick|feature|product>`, or a stage name (`/conductor spec`).
 
 Needs Superpowers, GSD and Matt Pocock's skills installed; the UI, product and design stages also use `ui-proposals`, `frontend-design`, `design:*` and `product-management:*` skills.
 

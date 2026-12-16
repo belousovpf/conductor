@@ -7,7 +7,7 @@ When a precondition names a stage the mode skips, the nearest earlier approved h
 ## 0. discover — `00-discover/OPPORTUNITY.md`
 
 - **Needs:** nothing. Product mode only, or on request.
-- **Adapter:** Conductor-native: pull signals with `last30days:last30days` (social / community chatter), `product-management:competitive-brief` (competitors), `product-management:synthesize-research` (interviews, notes, feedback), plus `10-learn/LEARNINGS.md` from the previous cycle if one exists. Or `crewai:discover_crew`: a CrewAI research crew that drafts the whole brief (see `adapters.md`); then add what only the native helpers reach (the user's notes, previous LEARNINGS) to its draft.
+- **Adapter:** default `crewai:discover_crew`, falling back to Conductor-native when the crew can't run. Conductor-native: pull signals with `last30days:last30days` (social / community chatter), `product-management:competitive-brief` (competitors), `product-management:synthesize-research` (interviews, notes, feedback), plus `10-learn/LEARNINGS.md` from the previous cycle if one exists. Or `crewai:discover_crew`: a CrewAI research crew that drafts the whole brief (see `adapters.md`); then add what only the native helpers reach (the user's notes, previous LEARNINGS) to its draft.
 - **Writes:** problem, who has it, evidence (with sources), alternatives people use today, why now, size of the opportunity, a go / no-go recommendation for building.
 
 ## 1. brainstorm — `01-idea/IDEA.md`

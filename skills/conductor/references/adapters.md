@@ -43,10 +43,10 @@ Before running an adapter, give it:
 
 A crew is a separate Python program in `<crews_home>/<name>/` (`crews_home` from `config.yaml`) that runs on its own API keys and model bill, outside this session. Its README says what it needs and produces.
 
-1. Check `<crews_home>/<name>/.env` exists. If not, stop and ask the user to copy `.env.example` to `.env` and paste their keys themselves. Keys never go through the chat, and you never read or print `.env`.
+1. Check `<crews_home>/<name>/run.sh` and `<crews_home>/<name>/.env` exist. If either is missing, say so in one line (for `.env`: copy `.env.example` to `.env` and paste the keys yourself), then run the stage with the Conductor-native adapter. Keys never go through the chat, and you never read or print `.env`.
 2. Write the brief to `.conductor/<stage folder>/crew-brief.json`. For `discover_crew`: `problem`, `audience`, `context` (the user's own notes and links), and `output_path` = the absolute path of the stage's handoff (e.g. `.conductor/00-discover/OPPORTUNITY.md`).
 3. Run `bash <crews_home>/<name>/run.sh <brief path>` in the background (a run takes several minutes) and wait for it to finish.
-4. Success is the handoff file existing with its front matter. `crewai run` can exit 0 after a failure, so check the file and look for "error" in the output, not only the exit code. On failure, show the user the error and offer the Conductor-native adapter instead.
+4. Success is the handoff file existing with its front matter. `crewai run` can exit 0 after a failure, so check the file and look for "error" in the output, not only the exit code. On failure, show the user the error in a line or two (a bad key, no credits, a search quota), then run the stage with the Conductor-native adapter and log the fallback in `STATE.md`.
 5. Read the draft and its `research/` folder, check a few cited URLs actually support their claims, fill in `inputs`, and note in `## Open questions` anything the crew's reviewer left unresolved. Then raise the gate as usual.
 
 ### Conductor-native stages (discover, ui refine, ship release notes, learn)

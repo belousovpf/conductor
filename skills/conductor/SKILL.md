@@ -1,8 +1,8 @@
 ---
 name: conductor
-description: Run a project through the Conductor lifecycle (discover → learn), handing each stage to the best part of GSD, Superpowers or Pocock's skills. Subcommands - quick, feature, product (start), status, approve, resume, mode, or a stage name.
+description: Run a project through the Conductor lifecycle (discover → learn), handing each stage to the best part of GSD, Superpowers or Pocock's skills. Subcommands - discover [problem], quick, feature, product (start), status, approve, resume, mode, or a stage name.
 disable-model-invocation: true
-argument-hint: "[quick | feature | product [idea] | status | approve | resume | mode <quick|feature|product> | <stage>]"
+argument-hint: "[discover <problem> | quick | feature | product [idea] | status | approve | resume | mode <quick|feature|product> | <stage>]"
 ---
 
 # Conductor
@@ -42,7 +42,7 @@ Per-stage preconditions, adapter and handoff contents: [`references/stages.md`](
 
 ## Steps
 
-Read `$ARGUMENTS` and take the matching branch.
+Read `$ARGUMENTS` and take the matching branch by its first word; text after it (an idea or a problem) belongs to that branch.
 
 ### No argument: `/conductor`
 
@@ -77,6 +77,17 @@ For a new session: read `STATE.md` and the front matter plus summary section of 
 ### `mode <quick|feature|product>`
 
 Upgrade the mode in `STATE.md` and log why. Stages the new mode adds that sit before the current stage are run next, in order, before continuing. Refuse a downgrade and say why.
+
+### `discover [problem]` (start from a problem)
+
+Research whether a problem is worth solving. The rest of `$ARGUMENTS` after `discover` is the problem, typed or dictated: pull out the problem, who has it, and any notes or links the user gave.
+
+1. **No problem given**: ask "What problem should I research, and who has it?" and wait.
+2. **Vague problem** (no clear who or what hurts): ask at most two short questions, then go on with what you have.
+3. **No `.conductor/` yet**: if the current folder is not a project (the home folder, Desktop, Downloads, or a folder holding unrelated projects), propose `~/Projects/<short-name>` and use it on the user's yes. Then create `.conductor/` there from the templates with `project` (a short name from the problem), `goal` (the problem in one line), `stage: discover`, and `mode: undecided` (set at the discover gate, step 6).
+4. **`.conductor/` exists**: run discover inside it (preconditions: none) and keep its mode.
+5. **Run the stage** with the adapter from `config.yaml` (default `crewai:discover_crew`; how to run it, check its keys and fall back: `references/adapters.md`). Write the user's own words into the brief's `context` so nothing they said is lost.
+6. **Gate**: show the recommendation, confidence and the 3–5 strongest signals, link the brief and `research/`. If `mode` is `undecided`, ask in the same question how to continue: stop here, **feature** (from brainstorm) or **product** (all stages). On their answer, set the mode and continue as with `approve`.
 
 ### `<stage>` (e.g. `/conductor spec`)
 

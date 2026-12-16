@@ -1,7 +1,7 @@
 ---
 project: <name>
 goal: <one line: what we are building and for whom>
-mode: feature            # quick | feature | product
+mode: feature            # quick | feature | product | undecided (discover-first runs, set at the discover gate)
 stage: brainstorm        # current stage key
 stage_status: pending    # pending | in_progress | awaiting_approval
 gates_passed: []         # e.g. [{stage: brainstorm, on: 2026-12-14}]
